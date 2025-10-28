@@ -1,0 +1,12 @@
+.venv
+celery.log
+celerybeat-schedule.bak
+celerybeat-schedule.dat
+celerybeat-schedule.dir
+.idea/*
+last_position.txt
+.idea/workspace.xml
+OpsAdmin.log
+.env
+*.log
+media

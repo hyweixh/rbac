@@ -1,0 +1,24 @@
+# ===== Python / Django =====
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.log
+db.sqlite3
+.env
+venv/
+env/
+media/
+staticfiles/
+celery.log
+celerybeat-schedule.*
+.idea/
+last_position.txt
+OpsAdmin.log
+
+# ===== Node / Vue =====
+node_modules/
+dist/
+*.local
+.env.local
+.env.*.local
+.vscode/
