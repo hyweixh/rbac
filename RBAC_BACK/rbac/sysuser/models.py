@@ -72,7 +72,7 @@ class opsUser(AbstractBaseUser, PermissionsMixin):
     EMAIL_FIELD = "email"
 
     # USERNAME_FIELD是用来做鉴权的
-    # from django.contrib.auth import authenticate
+    # from django.contrib.rbac import authenticate
     # 默认鉴权写在authenticate中，为了不重写authenticate方法，所以直接把USERNAME_FIELD的值改为邮箱
 
     USERNAME_FIELD = "username"

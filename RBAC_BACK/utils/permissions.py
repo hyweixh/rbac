@@ -1,6 +1,6 @@
 from rest_framework.permissions import BasePermission
-from auth.sysrole.models import SysUserRole
-from auth.permission.models import SysRolePermission
+from rbac.sysrole.models import SysUserRole
+from rbac.permission.models import SysRolePermission
 from rest_framework.exceptions import *
 
 class CustomPermissionDenied(APIException):

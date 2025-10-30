@@ -1,9 +1,9 @@
 from rest_framework import status
 from rest_framework.response import Response
-from auth.sysuser.serializers import *
+from rbac.sysuser.serializers import *
 from rest_framework.views import APIView
 from django.db import transaction
-from auth.sysmenu.serializers import *
+from rbac.sysmenu.serializers import *
 from utils.permissions import CustomPermissionMixin
 from rest_framework import viewsets
 

@@ -3,4 +3,4 @@ from django.apps import AppConfig
 
 class SysmenuConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
-    name = 'auth.sysmenu'
+    name = 'rbac.sysmenu'

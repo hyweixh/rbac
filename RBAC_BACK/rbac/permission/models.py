@@ -1,5 +1,5 @@
-from auth.sysrole.models import *
-from auth.sysmenu.models import *
+from rbac.sysrole.models import *
+from rbac.sysmenu.models import *
 
 class SysPermission(models.Model):
     """

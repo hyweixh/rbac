@@ -6,10 +6,10 @@ from rest_framework.permissions import AllowAny
 
 urlpatterns = [
     re_path('media/(?P<path>.*)', serve, {'document_root': settings.MEDIA_ROOT}, name='media'),  # 配置媒体文件的路由地址
-    path('api/auth/', include('auth.sysuser.urls')), # 用户管理
-    path('api/role/', include('auth.sysrole.urls')),  # 角色管理
-    path('api/menu/', include('auth.sysmenu.urls')),  # 菜单管理
-    path('api/permission/', include('auth.permission.urls')),  # 权限管理
+    path('api/rbac/', include('rbac.sysuser.urls')), # 用户管理
+    path('api/role/', include('rbac.sysrole.urls')),  # 角色管理
+    path('api/menu/', include('rbac.sysmenu.urls')),  # 菜单管理
+    path('api/permission/', include('rbac.permission.urls')),  # 权限管理
 
     # drf_spectacular
     path('api/schema/', SpectacularAPIView.as_view(permission_classes=[AllowAny]), name='schema'),

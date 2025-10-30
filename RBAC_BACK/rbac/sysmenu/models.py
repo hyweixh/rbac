@@ -1,4 +1,4 @@
-from auth.sysrole.models import *
+from rbac.sysrole.models import *
 
 
 class SysMenu(models.Model):

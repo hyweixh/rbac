@@ -27,10 +27,10 @@ class UserTokenAuthentication(BaseAuthentication):
     def authenticate(self, request):
         """
         request._request.user：表示已经在请求中解析出的用户对象。
-        request._request.auth：表示已经在请求中解析出的认证信息（例如，Token）。
+        request._request.rbac：表示已经在请求中解析出的认证信息（例如，Token）。
         """
         # print("用户名:",request._request.user)
-        # print("Token:",request._request.auth)
+        # print("Token:",request._request.rbac)
         return request._request.user,request._request.auth
 
 
@@ -46,22 +46,22 @@ class UserTokenAuthentication(BaseAuthentication):
 #
 #     def authenticate(self, request):
 #         # 从请求头中获取Authorization
-#         # auth: ['JWT','401f7ac837da42b97f613d789819ff93537bee6a']
-#         auth = get_authorization_header(request).split()
+#         # rbac: ['JWT','401f7ac837da42b97f613d789819ff93537bee6a']
+#         rbac = get_authorization_header(request).split()
 #
-#         if not auth or auth[0].lower() != self.keyword.lower().encode():
+#         if not rbac or rbac[0].lower() != self.keyword.lower().encode():
 #             return None
 #
-#         if len(auth) == 1:
+#         if len(rbac) == 1:
 #             msg = '没有提供JWToken！'
 #             raise exceptions.AuthenticationFailed(msg)
-#         elif len(auth) > 2:
+#         elif len(rbac) > 2:
 #             msg = '无效的JWT！'
 #             raise exceptions.AuthenticationFailed(msg)
 #
 #         try:
 #             # 解密的算法和key必须和加密的算法保持一致
-#             jwt_token = auth[1]
+#             jwt_token = rbac[1]
 #             payload = jwt.decode(jwt_token, key=settings.SECRET_KEY, algorithms="HS256")
 #             userid = payload.get('userid')
 #             try:

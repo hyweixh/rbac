@@ -1,4 +1,4 @@
-from auth.sysuser.models import *
+from rbac.sysuser.models import *
 
 
 # 系统角色类

@@ -12,16 +12,16 @@ SECRET_KEY = 'django-insecure-x1j)veuf48jqt-szb=-4##(^tfi8etntq*70&4i!ms)brea(7k
 
 # Django 已安装的应用列表
 INSTALLED_APPS = [
-    'django.contrib.auth',
+    'django.contrib.rbac',
     'django.contrib.contenttypes',
     'django.contrib.staticfiles',
     'rest_framework',
     'corsheaders',  # 跨域处理
     'django_celery_beat',   # celery 动态任务
-    "auth.sysuser.apps.OpsauthConfig",
-    "auth.sysrole.apps.SysroleConfig",
-    "auth.sysmenu.apps.SysmenuConfig",
-    "auth.permission.apps.PermissionConfig",
+    "rbac.sysuser.apps.OpsauthConfig",
+    "rbac.sysrole.apps.SysroleConfig",
+    "rbac.sysmenu.apps.SysmenuConfig",
+    "rbac.permission.apps.PermissionConfig",
     'drf_spectacular',
     'drf_spectacular_sidecar',
 ]
@@ -32,8 +32,8 @@ MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",  # 跨域中间件，一定要放在CommonMiddleware前面
     # 'django.middleware.common.CommonMiddleware',
     # 'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'auth.sysuser.middlewares.LoginCheckMiddleware',  # 配置拦截器中间件
-    'auth.sysuser.middlewares.LogClientIPMiddleware',  # 自定义日志中间件
+    'rbac.sysuser.middlewares.LoginCheckMiddleware',  # 配置拦截器中间件
+    'rbac.sysuser.middlewares.LogClientIPMiddleware',  # 自定义日志中间件
 ]
 
 # 数据库配置
@@ -52,7 +52,7 @@ DATABASES = {
 # Django REST Framework 全局配置
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
-        'auth.sysuser.auth.UserTokenAuthentication',  # 指定默认的认证类
+        'rbac.sysuser.rbac.UserTokenAuthentication',  # 指定默认的认证类
     ],
     'DEFAULT_PAGINATION_CLASS': 'utils.page.Pagination',    # 分页配置-全局设置
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',   # drf-spectacular

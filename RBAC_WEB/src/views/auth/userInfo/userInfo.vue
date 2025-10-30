@@ -249,7 +249,7 @@ const columns = ref([
   { prop: 'last_login', label: '最后登录时间', width: '200' },
   { prop: 'remark', label: '备注' },
   // 有权限控制的列（perm字段为权限标识）
-  { prop: 'resetPwd', label: '重置密码', width: '120', perm: 'user:restpassword' },
+  { prop: 'admin-reset-password', label: '重置密码', width: '120', perm: 'user:admin-reset-password' },
   { prop: 'action', label: '操作', width: '180', align: 'center', fixed: 'right' }
 ]);
 
@@ -407,10 +407,13 @@ const submitResetPassword = async () => {
  * ------------------------------------------------- */
 // 页面挂载时：初始化加载用户列表和角色列表
 onMounted(() => {
-  requestUser();
-  requestRole();
+  requestUser();          // 用户列表接口（通常都有 user:list 权限）
+  if (getPerms().includes('role:list')) {
+    requestRole();        // 只有具备角色查询权限时才拉取下拉选项
+  } else {
+    console.warn('当前用户无 role:list 权限，角色下拉将无数据');
+  }
 });
-
 // 表单校验规则：element-plus格式，字段级验证
 const rules = ref({
   username: [{ required: true, message: '请输入用户名' }],

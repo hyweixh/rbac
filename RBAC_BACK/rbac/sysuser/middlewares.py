@@ -119,7 +119,7 @@ import logging
 import time
 from user_agents import parse  # 解析用户代理（浏览器/操作系统信息）
 from .models import RequestLog  # 请求日志模型（需提前定义）
-from auth.permission.models import SysPermission  # 系统权限模型（用于匹配操作名称）
+from rbac.permission.models import SysPermission  # 系统权限模型（用于匹配操作名称）
 import re  # 正则表达式（用于匹配URL路径）
 from django.utils import timezone  # 时区处理
 
@@ -187,9 +187,9 @@ class LogClientIPMiddleware:
             permission_info = '主页统计图表'
         elif '/login' in path:
             permission_info = '登录'
-        elif '/api/auth/contact' in path:
+        elif '/api/rbac/contact' in path:
             permission_info = '修改基本信息'
-        elif '/api/auth/pwd' in path:
+        elif '/api/rbac/pwd' in path:
             permission_info = '修改密码'
         else:
             # 正则匹配权限表中的URL（处理带参数的路径，如/user/{id}/）

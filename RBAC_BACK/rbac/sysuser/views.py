@@ -5,10 +5,10 @@ from rest_framework.views import APIView
 from .serializers import *
 from .auth import *
 from rest_framework import status
-from auth.sysmenu.serializers import *
+from rbac.sysmenu.serializers import *
 from django.db.models import Q
-from auth.sysmenu.views import build_menu_tree
-from auth.permission.models import *
+from rbac.sysmenu.views import build_menu_tree
+from rbac.permission.models import *
 from utils.permissions import CustomPermissionMixin
 # from utils.slider_captcha import *
 from rest_framework import viewsets
